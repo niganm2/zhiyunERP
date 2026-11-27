@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      # 未指定 @DS 的 Mapper 默认走 master；写错数据源名时直接报错，避免静默串库
+      strict: true
+      datasource:
+        # 权限库：sys_ 系列表
+        master:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://192.168.100.130:3307/erp_sys?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+          username: erp
+          password: Erp@123456
+          hikari:
+            maximum-pool-size: 30
+            minimum-idle: 5
+            connection-timeout: 30000
+        # 主数据库：md_ 系列表，物料相关 Service 上用 @DS("md") 切换
+        md:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://192.168.100.130:3307/erp_md?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+          username: erp
+          password: Erp@123456
+          hikari:
+            maximum-pool-size: 30
+            minimum-idle: 5
+            connection-timeout: 30000
+
+  data:
+    redis:
+      host: 192.168.100.130
+      port: 6379
+      password: Erp@123456
+      database: 2
+      timeout: 3000ms
+
+# 登录态单独使用一个 Redis 库，避免各业务服务 Redis 库不同导致 token 互不可见
+sa-token:
+  alone-redis:
+    host: 192.168.100.130
+    port: 6379
+    password: Erp@123456
+    database: 10
+    timeout: 3000ms
+
+logging:
+  level:
+    com.zhiyun.erp: debug
+    com.alibaba.nacos: warn

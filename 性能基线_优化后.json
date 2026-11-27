@@ -1,0 +1,303 @@
+{
+  "generatedAt": "2026-09-18 10:42:47",
+  "gateway": "http://localhost:8080",
+  "env": "优化后（复测）",
+  "serialLatency": {
+    "登录": {
+      "count": 30,
+      "success": 30,
+      "errorRate": 0.0,
+      "avgMs": 72.63,
+      "minMs": 69.52,
+      "maxMs": 86.53,
+      "p50Ms": 71.78,
+      "p90Ms": 75.46,
+      "p95Ms": 76.61,
+      "p99Ms": 83.81,
+      "codeDist": {
+        "200": 30
+      },
+      "iterations": 30
+    },
+    "物料分页": {
+      "count": 30,
+      "success": 30,
+      "errorRate": 0.0,
+      "avgMs": 4.7,
+      "minMs": 4.07,
+      "maxMs": 6.02,
+      "p50Ms": 4.67,
+      "p90Ms": 5.1,
+      "p95Ms": 5.24,
+      "p99Ms": 5.81,
+      "codeDist": {
+        "200": 30
+      },
+      "iterations": 30
+    },
+    "物料详情": {
+      "count": 30,
+      "success": 30,
+      "errorRate": 0.0,
+      "avgMs": 4.15,
+      "minMs": 3.72,
+      "maxMs": 7.41,
+      "p50Ms": 4.01,
+      "p90Ms": 4.53,
+      "p95Ms": 4.63,
+      "p99Ms": 6.61,
+      "codeDist": {
+        "200": 30
+      },
+      "iterations": 30
+    },
+    "库存分页": {
+      "count": 30,
+      "success": 30,
+      "errorRate": 0.0,
+      "avgMs": 13.99,
+      "minMs": 12.64,
+      "maxMs": 15.26,
+      "p50Ms": 14.14,
+      "p90Ms": 14.99,
+      "p95Ms": 15.09,
+      "p99Ms": 15.23,
+      "codeDist": {
+        "200": 30
+      },
+      "iterations": 30
+    },
+    "采购订单分页": {
+      "count": 30,
+      "success": 30,
+      "errorRate": 0.0,
+      "avgMs": 14.78,
+      "minMs": 13.45,
+      "maxMs": 23.09,
+      "p50Ms": 14.5,
+      "p90Ms": 15.47,
+      "p95Ms": 15.74,
+      "p99Ms": 21.01,
+      "codeDist": {
+        "200": 30
+      },
+      "iterations": 30
+    },
+    "MRP运算": {
+      "count": 10,
+      "success": 10,
+      "errorRate": 0.0,
+      "avgMs": 40.09,
+      "minMs": 34.27,
+      "maxMs": 51.42,
+      "p50Ms": 39.58,
+      "p90Ms": 44.75,
+      "p95Ms": 48.08,
+      "p99Ms": 50.75,
+      "codeDist": {
+        "200": 10
+      },
+      "iterations": 10
+    }
+  },
+  "concurrency": [
+    {
+      "count": 1806,
+      "success": 1806,
+      "errorRate": 0.0,
+      "avgMs": 4.3,
+      "minMs": 3.31,
+      "maxMs": 6.68,
+      "p50Ms": 4.23,
+      "p90Ms": 4.82,
+      "p95Ms": 5.05,
+      "p99Ms": 5.5,
+      "codeDist": {
+        "200": 1806
+      },
+      "workers": 1,
+      "elapsedSec": 8.0,
+      "tps": 225.7
+    },
+    {
+      "count": 6273,
+      "success": 6273,
+      "errorRate": 0.0,
+      "avgMs": 12.63,
+      "minMs": 6.07,
+      "maxMs": 36.61,
+      "p50Ms": 12.45,
+      "p90Ms": 15.32,
+      "p95Ms": 16.22,
+      "p99Ms": 18.2,
+      "codeDist": {
+        "200": 6273
+      },
+      "workers": 10,
+      "elapsedSec": 8.01,
+      "tps": 782.8
+    },
+    {
+      "count": 6087,
+      "success": 6087,
+      "errorRate": 0.0,
+      "avgMs": 39.22,
+      "minMs": 9.36,
+      "maxMs": 82.74,
+      "p50Ms": 38.7,
+      "p90Ms": 50.24,
+      "p95Ms": 54.03,
+      "p99Ms": 62.46,
+      "codeDist": {
+        "200": 6087
+      },
+      "workers": 30,
+      "elapsedSec": 8.03,
+      "tps": 757.9
+    },
+    {
+      "count": 5972,
+      "success": 5972,
+      "errorRate": 0.0,
+      "avgMs": 79.41,
+      "minMs": 9.15,
+      "maxMs": 167.14,
+      "p50Ms": 78.55,
+      "p90Ms": 103.7,
+      "p95Ms": 111.47,
+      "p99Ms": 129.57,
+      "codeDist": {
+        "200": 5972
+      },
+      "workers": 60,
+      "elapsedSec": 8.06,
+      "tps": 740.7
+    }
+  ],
+  "mixed": {
+    "workers": 20,
+    "elapsedSec": 45.08,
+    "read": {
+      "count": 15505,
+      "success": 15505,
+      "errorRate": 0.0,
+      "avgMs": 28.99,
+      "minMs": 7.16,
+      "maxMs": 73.28,
+      "p50Ms": 28.64,
+      "p90Ms": 38.12,
+      "p95Ms": 41.17,
+      "p99Ms": 47.6,
+      "codeDist": {
+        "200": 15505
+      },
+      "tps": 343.9
+    },
+    "write": {
+      "count": 7752,
+      "success": 7752,
+      "errorRate": 0.0,
+      "avgMs": 37.07,
+      "minMs": 12.12,
+      "maxMs": 75.11,
+      "p50Ms": 36.49,
+      "p90Ms": 45.54,
+      "p95Ms": 48.87,
+      "p99Ms": 56.67,
+      "codeDist": {
+        "200": 7752
+      },
+      "tps": 172.0
+    },
+    "totalTps": 515.9
+  },
+  "burst": {
+    "count": 300,
+    "success": 300,
+    "errorRate": 0.0,
+    "avgMs": 36.92,
+    "minMs": 14.15,
+    "maxMs": 71.7,
+    "p50Ms": 36.02,
+    "p90Ms": 48.33,
+    "p95Ms": 51.06,
+    "p99Ms": 60.78,
+    "codeDist": {
+      "200": 300
+    },
+    "workers": 30,
+    "elapsedSec": 0.41,
+    "rps": 730.5,
+    "has429": false
+  },
+  "resources": {
+    "beforeLoad": {
+      "totalRssMB": 2557.6,
+      "processCount": 7,
+      "processes": [
+        {
+          "pid": 15616,
+          "rssMB": 128.6
+        },
+        {
+          "pid": 19704,
+          "rssMB": 510.3
+        },
+        {
+          "pid": 20012,
+          "rssMB": 583.7
+        },
+        {
+          "pid": 26916,
+          "rssMB": 265.5
+        },
+        {
+          "pid": 30980,
+          "rssMB": 486.2
+        },
+        {
+          "pid": 31612,
+          "rssMB": 89.1
+        },
+        {
+          "pid": 35404,
+          "rssMB": 494.1
+        }
+      ]
+    },
+    "afterLoad": {
+      "totalRssMB": 2535.4,
+      "processCount": 7,
+      "processes": [
+        {
+          "pid": 15616,
+          "rssMB": 132.3
+        },
+        {
+          "pid": 19704,
+          "rssMB": 511.3
+        },
+        {
+          "pid": 20012,
+          "rssMB": 589.9
+        },
+        {
+          "pid": 26916,
+          "rssMB": 266.3
+        },
+        {
+          "pid": 30980,
+          "rssMB": 468.2
+        },
+        {
+          "pid": 31612,
+          "rssMB": 73.0
+        },
+        {
+          "pid": 35404,
+          "rssMB": 494.6
+        }
+      ]
+    }
+  }
+}

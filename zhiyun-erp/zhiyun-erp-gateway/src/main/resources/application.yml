@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: erp-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.100.130:8848
+        # 注册到 Nacos 的 IP：本机多块 VMware 网卡，自动探测会选 192.168.150.1，虚拟机无法访问；
+        # 固定为虚拟机 NAT 网段宿主地址，换环境用 NACOS_DISCOVERY_IP 覆盖
+        ip: ${NACOS_DISCOVERY_IP:192.168.100.1}
+    sentinel:
+      transport:
+        dashboard: 192.168.100.130:8858
+        port: 8720
+      eager: true
+    gateway:
+      discovery:
+        locator:
+          # 关闭自动按服务名生成路由，统一用显式路由表管理
+          enabled: false
+      routes:
+        - id: erp-platform
+          uri: lb://erp-platform
+          predicates:
+            - Path=/api/platform/**
+        - id: erp-inventory
+          uri: lb://erp-inventory
+          predicates:
+            - Path=/api/inventory/**
+        - id: erp-trade
+          uri: lb://erp-trade
+          predicates:
+            - Path=/api/trade/**
+        - id: erp-production
+          uri: lb://erp-production
+          predicates:
+            - Path=/api/production/**
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origin-patterns:
+              - "http://localhost:5173"
+              - "http://localhost:3000"
+              - "http://localhost:8081"
+              - "http://127.0.0.1:5173"
+              - "http://*.local"
+            allowed-methods: "*"
+            allowed-headers: "*"
+            allow-credentials: true
+            max-age: 3600
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: info
+    com.zhiyun.erp: debug

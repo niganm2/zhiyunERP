@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.zhiyun.erp</groupId>
+        <artifactId>zhiyun-erp</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>zhiyun-erp-api</artifactId>
+    <packaging>jar</packaging>
+    <name>zhiyun-erp-api</name>
+    <description>跨服务调用契约：Feign 客户端与共享 DTO（被各业务服务依赖，本身不是启动服务）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.zhiyun.erp</groupId>
+            <artifactId>zhiyun-erp-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <!-- 只引 feign 核心注解包，不引 starter：这里是接口定义，启动与拦截器配置由调用方负责 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-openfeign-core</artifactId>
+        </dependency>
+        <!-- Feign 令牌透传需要读取当前登录态 -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-spring-boot3-starter</artifactId>
+        </dependency>
+        <!-- RequestInterceptor 位于 feign-core，openfeign 核心包不会自动传递 -->
+        <dependency>
+            <groupId>io.github.openfeign</groupId>
+            <artifactId>feign-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+</project>

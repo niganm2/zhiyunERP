@@ -1,0 +1,29 @@
+# ========== 构建产物 ==========
+*.class
+*.jar
+*.war
+*.ear
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ========== IDE ==========
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+*.swp
+
+# ========== 本地配置与日志 ==========
+logs/
+*.log
+application-local.yml
+debug.log
+
+# ========== Docker ==========
+.env
+docker-compose.override.yml
+
+# ========== 系统 ==========
+.DS_Store
+Thumbs.db

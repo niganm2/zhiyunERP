@@ -1,0 +1,65 @@
+server:
+  port: 8083
+  shutdown: graceful
+
+spring:
+  application:
+    name: erp-trade
+  profiles:
+    active: dev
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.100.130:8848
+        # 注册到 Nacos 的 IP：本机多块 VMware 网卡，自动探测会选 192.168.150.1，虚拟机无法访问；
+        # 固定为虚拟机 NAT 网段宿主地址，换环境用 NACOS_DISCOVERY_IP 覆盖
+        ip: ${NACOS_DISCOVERY_IP:192.168.100.1}
+    sentinel:
+      eager: true
+      transport:
+        dashboard: 192.168.100.130:8858
+        port: 8719
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.zhiyun.erp.trade.entity
+  global-config:
+    banner: false
+    db-config:
+      id-type: assign_id
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    # 关闭每条 SQL 的 stdout 打印（同步 System.out 是纯 I/O 损耗）；排查时改回 StdOutImpl 即可
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+sa-token:
+  token-name: erp-token
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+        # metrics 等敏感端点默认关闭；需要时通过 management 独立端口或 ACL 访问
+  endpoint:
+    health:
+      show-details: never
